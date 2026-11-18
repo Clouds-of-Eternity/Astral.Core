@@ -277,13 +277,17 @@ namespace Maths
 	{
 		return (u8)(CharHexToByte(hex[1]) + CharHexToByte(hex[0]) * 16);
 	}
-	inline constexpr u32 HexToDecimal(text hex, u32 length)
+	inline constexpr u64 HexToU64(text hex, u32 length)
 	{
-		u32 result = 0;
-		u32 inverse = 0;
+		u64 result = 0;
+		u64 inverse = 0;
 		for (i32 i = length - 1; i >= 0; i--)
 		{
-			u32 nibble = CharHexToByte(hex[i]);
+			if (hex[i] == '\0')
+			{
+				continue;
+			}
+			u64 nibble = CharHexToByte(hex[i]);
 			
 			u64 power16 = 1;
 			for (u32 j = 0; j < inverse; j++)
