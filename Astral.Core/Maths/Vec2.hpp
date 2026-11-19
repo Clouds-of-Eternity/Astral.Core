@@ -265,7 +265,7 @@ namespace Maths
         {
             return Point2(A.X > B.X ? A.X : B.X, A.Y > B.Y ? A.Y : B.Y);
         }
-        static inline Point2 Min(Vec2 A, Vec2 B)
+        static inline Point2 Min(Point2 A, Point2 B)
         {
             return Point2(A.X < B.X ? A.X : B.X, A.Y < B.Y ? A.Y : B.Y);
         }
