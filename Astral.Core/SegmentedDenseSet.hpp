@@ -111,6 +111,7 @@ struct SegmentedDenseSet
             {
                 internalArray[i].array = (T *)allocator.Allocate(sizeof(T) * poolSize);
                 internalArray[i].index = i;
+                memset(internalArray[i].array, 0, sizeof(T) * poolSize);
             }
         }
     }
