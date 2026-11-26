@@ -19,7 +19,7 @@
                                                                                                                 \
     static inline List##VAL List##VAL##_Empty()                                                                       \
     {                                                                                                           \
-        return default(List ## VAL);                                                                               \
+        return defaultof(List ## VAL);                                                                               \
     }                                                                                                           \
     static inline List##VAL List##VAL##_Create(IAllocator allocator)                                                  \
     {                                                                                                           \

@@ -16,12 +16,12 @@
 
 #ifdef __cplusplus
 
-#define default(type) type{}
+#define defaultof(type) type{}
 #define exportC extern "C"
 
 #else
 
-#define default(type) (type){}
+#define defaultof(type) (type){}
 #define exportC
 
 #endif
