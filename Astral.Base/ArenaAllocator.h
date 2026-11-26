@@ -3,7 +3,7 @@
 
 typedef struct ArenaAllocator
 {
-    List *ptrs;
+    LIST_OF(voidptr) *ptrs;
 } ArenaAllocator;
 
 static inline ArenaAllocator ArenaAllocator_Empty()
@@ -13,8 +13,8 @@ static inline ArenaAllocator ArenaAllocator_Empty()
 }
 static inline ArenaAllocator ArenaAllocator_Create(IAllocator baseAllocator)
 {
-    List *listPtr = IAllocator_Allocate(baseAllocator, sizeof(List));
-    *listPtr = List_Create(baseAllocator, sizeof(void *));
+    LIST_OF(voidptr) *listPtr = (LIST_OF(voidptr) *)IAllocator_Allocate(baseAllocator, sizeof(LIST_OF(voidptr)));
+    *listPtr = Listvoidptr_Create(baseAllocator);
     ArenaAllocator result = {listPtr};
 
     return result;
@@ -24,7 +24,11 @@ static inline void ArenaAllocator_Deinit(ArenaAllocator *self)
     if (self->ptrs != NULL)
     {
         IAllocator allocator = self->ptrs->allocator;
-        List_Deinit(self->ptrs);
+        for (size_t i = 0; i < self->ptrs->count; i++)
+        {
+            IAllocator_Free(allocator, Listvoidptr_Get(self->ptrs, i));
+        }
+        Listvoidptr_Deinit(self->ptrs);
         IAllocator_Free(allocator, self->ptrs);
         self->ptrs = NULL;
     }
@@ -32,10 +36,10 @@ static inline void ArenaAllocator_Deinit(ArenaAllocator *self)
 
 static inline void* ArenaAllocator_Allocate(void* instance, size_t bytes)
 {
-    List *ptrs = (List *)instance;
+    Listvoidptr *ptrs = (Listvoidptr *)instance;
 
     void* result = IAllocator_Allocate(ptrs->allocator, bytes);
-    List_Add(ptrs, &result);
+    Listvoidptr_Add(ptrs, result);
     return result;
 }
 static inline void ArenaAllocator_Free(void* instance, void* ptr)
