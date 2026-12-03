@@ -145,8 +145,10 @@ struct IDataStream
             do
             {
                 this->readFunc(instance, &charData, 1, 1);
+                stringLength++;
             }
             while (charData != 0);
+            
             this->jumpFunc(instance, currPos, DataStreamJumpRelative_StreamStart);
 
             string result = string(allocator, stringLength);
