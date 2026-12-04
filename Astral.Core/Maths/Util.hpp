@@ -299,4 +299,12 @@ namespace Maths
 		}
 		return result;
 	}
+	inline constexpr float Flip(float value, float about)
+	{
+		return ((value - about) * -1.0f) + about;
+	}
+	inline constexpr i32 Flip(i32 value, i32 about)
+	{
+		return ((value - about) * -1) + about;
+	}
 }

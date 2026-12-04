@@ -165,6 +165,9 @@ namespace Maths
         }
 
         inline Point2 ToPoint2() const;
+        inline Point2 ToPoint2Round() const;
+        inline Point2 ToPoint2Floor() const;
+        inline Point2 ToPoint2Ceil() const;
         inline vec2 ToCVec() const
         {
             return {X, Y};
@@ -257,6 +260,43 @@ namespace Maths
             Y /= B.Y;
         }
 
+        inline Vec2 operator+(Vec2 B) const
+        {
+            return Vec2(X + B.X, Y + B.Y);
+        }
+        inline void operator+=(Vec2 B)
+        {
+            X += B.X;
+            Y += B.Y;
+        }
+        inline Vec2 operator-(Vec2 B) const
+        {
+            return Vec2(X - B.X, Y - B.Y);
+        }
+        inline void operator-=(Vec2 B)
+        {
+            X -= B.X;
+            Y -= B.Y;
+        }
+        inline Vec2 operator*(Vec2 B) const
+        {
+            return Vec2(X * B.X, Y * B.Y);
+        }
+        inline void operator*=(Vec2 B)
+        {
+            X *= B.X;
+            Y *= B.Y;
+        }
+        inline Vec2 operator/(Vec2 B) const
+        {
+            return Vec2(X / B.X, Y / B.Y);
+        }
+        inline void operator/=(Vec2 B)
+        {
+            X /= B.X;
+            Y /= B.Y;
+        }
+
         static inline float Dot(Point2 A, Point2 B)
         {
             return A.X * B.X + A.Y * B.Y;
@@ -303,5 +343,17 @@ namespace Maths
     Point2 Vec2::ToPoint2() const
     {
         return Point2(X, Y);
+    }
+    Point2 Vec2::ToPoint2Round() const
+    {
+        return Point2((i32)roundf(X), (i32)roundf(Y));
+    }
+    Point2 Vec2::ToPoint2Floor() const
+    {
+        return Point2((i32)floorf(X), (i32)floorf(Y));
+    }
+    Point2 Vec2::ToPoint2Ceil() const
+    {
+        return Point2((i32)ceilf(X), (i32)ceilf(Y));
     }
 }

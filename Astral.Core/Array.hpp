@@ -49,6 +49,17 @@ namespace collections
             this->data = data;
             this->length = itemsCount;
         }
+        
+        inline T& operator[](usize index)
+        {
+            assert(index < length);
+            return data[index];
+        }
+        inline const T& operator[](usize index) const
+        {
+            assert(index < length);
+            return data[index];
+        }
         void deinit()
         {
             if (data != NULL && allocator.allocFunction != NULL)
@@ -88,10 +99,6 @@ namespace collections
                 result.data[i + this->length] = other.data[i];
             }
             return result;
-        }
-        inline T& operator[](usize index)
-        {
-            return data[index];
         }
     };
 }

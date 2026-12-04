@@ -50,6 +50,14 @@ namespace collections
             capacity = 0;
         }
 
+        inline T& operator[](usize index)
+        {
+            return ptr[index];
+        }
+        inline const T& operator[](usize index) const
+        {
+            return ptr[index];
+        }
         void EnsureArrayCapacity(usize minCapacity)
         {
             if (capacity < minCapacity)
@@ -123,10 +131,6 @@ namespace collections
         T *Get(usize index) const
         {
             return &ptr[index];
-        }
-        inline T& operator[](usize index) const
-        {
-            return ptr[index];
         }
         inline T Pop()
         {
