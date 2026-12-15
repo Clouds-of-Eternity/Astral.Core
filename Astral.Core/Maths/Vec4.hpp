@@ -41,6 +41,13 @@ namespace Maths
         {
             return Maths::Vec2(X, Y);
         }
+        static inline Vec4 Flip(Vec4 input, Vec4 about, Vec4 scale)
+        {
+            input -= about;
+            input *= scale;
+            input += about;
+            return input;
+        }
 
         inline vec4 ToCVec() const
         {

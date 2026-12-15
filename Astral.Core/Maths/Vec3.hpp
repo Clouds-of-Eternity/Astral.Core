@@ -130,5 +130,12 @@ namespace Maths
                 vec1.Z * vec2.X - vec1.X * vec2.Z,
                 vec1.X * vec2.Y - vec1.Y * vec2.X);
         }
+        static inline Vec3 Flip(Vec3 input, Vec3 about, Vec3 scale)
+        {
+            input -= about;
+            input *= scale;
+            input += about;
+            return input;
+        }
     };
 }

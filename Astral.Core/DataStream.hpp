@@ -44,7 +44,7 @@ struct IDataStream
         writeFunc(instance, &value, sizeof(T), 1);
     }
     template<typename T>
-    inline void WriteArray(T *values, usize count)
+    inline void WriteArray(const T *values, usize count)
     {
         writeFunc(instance, values, sizeof(T), count);
     }
@@ -134,6 +134,11 @@ struct IDataStream
         collections::Array<T> result = collections::Array<T>(allocator, count);
         readFunc(instance, result.data, sizeof(T), count);
         return result;
+    }
+    template<typename T>
+    inline void ReadArrayInto(T *outputPointer, usize count)
+    {
+        readFunc(instance, outputPointer, sizeof(T), count);
     }
     inline string ReadString(IAllocator allocator)
     {

@@ -428,13 +428,32 @@ struct Rect32
         this->width = width;
         this->height = height;
     }
+    inline Rect32(Maths::Vec2 topLeft, Maths::Vec2 bottomRight)
+    {
+        const float fminX = fminf(topLeft.X, bottomRight.X);
+        const float fminY = fminf(topLeft.Y, bottomRight.Y);
+        const float fmaxX = fmaxf(topLeft.X, bottomRight.X);
+        const float fmaxY = fmaxf(topLeft.Y, bottomRight.Y);
+
+        const i32 minX = (i32)floorf(fminX);
+        const i32 minY = (i32)floorf(fminY);
+
+        const i32 maxX = (i32)ceilf(fmaxX);
+        const i32 maxY = (i32)ceilf(fmaxY);
+
+        X = minX;
+        Y = minY;
+
+        this->width = maxX - minX;
+        this->height = maxY - minY;
+    }
     inline Rect32(Maths::Point2 topLeft, Maths::Point2 bottomRight)
     {
-        i32 minX = AC_MIN(topLeft.X, bottomRight.X);
-        i32 minY = AC_MIN(topLeft.Y, bottomRight.Y);
-
-        i32 maxX = AC_MIN(topLeft.X, bottomRight.X);
-        i32 maxY = AC_MIN(topLeft.Y, bottomRight.Y);
+        const i32 minX = AC_MIN(topLeft.X, bottomRight.X);
+        const i32 minY = AC_MIN(topLeft.Y, bottomRight.Y);
+        
+        const i32 maxX = AC_MAX(topLeft.X, bottomRight.X);
+        const i32 maxY = AC_MAX(topLeft.Y, bottomRight.Y);
 
         X = minX;
         Y = minY;

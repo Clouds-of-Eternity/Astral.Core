@@ -163,6 +163,13 @@ namespace Maths
         {
             return Vec2(A.X + (B.X - A.X) * amount, A.Y + (B.Y - A.Y) * amount);
         }
+        static inline Vec2 Flip(Vec2 input, Vec2 about, Vec2 scale)
+        {
+            input -= about;
+            input *= scale;
+            input += about;
+            return input;
+        }
 
         inline Point2 ToPoint2() const;
         inline Point2 ToPoint2Round() const;
